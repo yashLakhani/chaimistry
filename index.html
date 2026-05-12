@@ -7,512 +7,692 @@
   <meta name="description" content="Chaimistry is your destination for hand-crafted, personalised spice blend teas. Build your signature chai, one spice at a time." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --saffron:   #E8A020;
-      --amber:     #C4621A;
-      --cardamom:  #2D4A3E;
-      --cream:     #FBF5EC;
-      --warm-white:#FFFDF9;
-      --bark:      #3D2314;
-      --mist:      #F0E8D8;
-      --text:      #1A1209;
-      --text-soft: #6B5040;
+      --bg-solid:     #070402;
+      --surface:      #0E0806;
+      --surface-2:    #16100A;
+      --gold:         #C49A3C;
+      --gold-bright:  #DDB96A;
+      --gold-border:  rgba(196, 154, 60, 0.22);
+      --gold-glow:    rgba(196, 154, 60, 0.07);
+      --cream:        #EDE0C8;
+      --cream-dim:    #8A7A68;
+      --cream-muted:  rgba(237, 224, 200, 0.5);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--warm-white);
-      color: var(--text);
+      background: var(--bg-solid);
+      color: var(--cream);
       line-height: 1.6;
+      overflow-x: hidden;
     }
+
+    /* ── ORNAMENTAL DIVIDER ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-border));
+    }
+
+    .ornament::after {
+      background: linear-gradient(to left, transparent, var(--gold-border));
+    }
+
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      opacity: 0.6;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold-border);
+    }
+
+    .section-divider-icon {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .section-divider-icon span {
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      opacity: 0.5;
+      display: block;
+    }
+
+    .section-divider-icon span:first-child,
+    .section-divider-icon span:last-child { opacity: 0.25; }
 
     /* ── NAV ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1.25rem 2.5rem;
-      background: rgba(251, 245, 236, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(196, 98, 26, 0.12);
+      padding: 1.5rem 3rem;
+      background: rgba(7, 4, 2, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--gold-border);
     }
 
     .nav-logo {
       font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--bark);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--cream);
       text-decoration: none;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.05em;
     }
 
-    .nav-logo span { color: var(--saffron); }
+    .nav-logo span { color: var(--gold); }
 
     .nav-links {
-      display: flex; gap: 2rem; list-style: none;
+      display: flex; gap: 2.5rem; list-style: none;
     }
 
     .nav-links a {
       text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-soft);
-      letter-spacing: 0.03em;
-      transition: color 0.2s;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--cream-dim);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.3s;
     }
 
-    .nav-links a:hover { color: var(--amber); }
+    .nav-links a:hover { color: var(--gold); }
 
     .nav-cta {
-      background: var(--bark);
-      color: var(--cream) !important;
-      padding: 0.55rem 1.25rem;
-      border-radius: 100px;
-      transition: background 0.2s !important;
+      border: 1px solid var(--gold-border) !important;
+      color: var(--gold) !important;
+      padding: 0.5rem 1.4rem;
+      transition: background 0.3s !important, color 0.3s !important;
     }
 
-    .nav-cta:hover { background: var(--amber) !important; color: var(--cream) !important; }
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--bg-solid) !important;
+    }
 
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
       align-items: center;
-      padding: 7rem 2.5rem 4rem;
-      max-width: 1280px;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 3rem 6rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z' fill='none' stroke='rgba(196%2C154%2C60%2C0.055)' stroke-width='0.6'/%3E%3Cpath d='M40 18L62 40L40 62L18 40Z' fill='none' stroke='rgba(196%2C154%2C60%2C0.04)' stroke-width='0.5'/%3E%3Ccircle cx='40' cy='40' r='4' fill='none' stroke='rgba(196%2C154%2C60%2C0.04)' stroke-width='0.5'/%3E%3C/svg%3E");
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, transparent 20%, var(--bg-solid) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 5rem;
+      max-width: 1200px;
+      width: 100%;
       margin: 0 auto;
-      gap: 4rem;
+    }
+
+    .hero-text { text-align: right; }
+    .hero-text-right { text-align: left; }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: block;
     }
 
     .hero-text h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 5vw, 4.5rem);
-      font-weight: 700;
+      font-size: clamp(2.8rem, 4.5vw, 5rem);
+      font-weight: 600;
       line-height: 1.1;
-      color: var(--bark);
+      color: var(--cream);
       margin-bottom: 1.5rem;
     }
 
     .hero-text h1 em {
       font-style: italic;
-      color: var(--amber);
+      color: var(--gold-bright);
     }
 
-    .hero-text p {
-      font-size: 1.125rem;
-      color: var(--text-soft);
-      max-width: 480px;
-      margin-bottom: 2.5rem;
+    .hero-text > p {
+      font-size: 0.9rem;
+      color: var(--cream-dim);
+      line-height: 1.9;
       font-weight: 300;
-      line-height: 1.75;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-text-right p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--cream-muted);
+      line-height: 2;
     }
 
     .hero-buttons {
-      display: flex; gap: 1rem; flex-wrap: wrap;
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      flex-wrap: wrap;
     }
 
     .btn-primary {
-      background: var(--amber);
-      color: #fff;
-      padding: 0.85rem 2rem;
-      border-radius: 100px;
+      background: var(--gold);
+      color: var(--bg-solid);
+      padding: 0.8rem 2rem;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.2s, transform 0.15s;
-      display: inline-block;
-    }
-
-    .btn-primary:hover { background: var(--bark); transform: translateY(-1px); }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--bark);
-      padding: 0.85rem 2rem;
-      border-radius: 100px;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      border: 2px solid var(--mist);
-      transition: border-color 0.2s, color 0.2s;
-      display: inline-block;
-    }
-
-    .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
-
-    .hero-visual {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .spice-wheel {
-      width: min(480px, 100%);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: conic-gradient(
-        #E8A020 0deg 60deg,
-        #C4621A 60deg 120deg,
-        #7B3F1E 120deg 180deg,
-        #2D4A3E 180deg 240deg,
-        #8B5E3C 240deg 300deg,
-        #D4884A 300deg 360deg
-      );
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 24px 80px rgba(61,35,20,0.22);
-      animation: slowSpin 40s linear infinite;
-    }
-
-    @keyframes slowSpin { to { transform: rotate(360deg); } }
-
-    .spice-wheel-inner {
-      width: 62%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--warm-white);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      animation: counterSpin 40s linear infinite;
-      box-shadow: inset 0 2px 16px rgba(61,35,20,0.08);
-      padding: 1rem;
-    }
-
-    @keyframes counterSpin { to { transform: rotate(-360deg); } }
-
-    .spice-wheel-inner .tagline {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      color: var(--bark);
-      line-height: 1.3;
-    }
-
-    .spice-wheel-inner .sub {
       font-size: 0.75rem;
-      color: var(--text-soft);
-      margin-top: 0.3rem;
-      letter-spacing: 0.08em;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
     }
 
-    .spice-labels {
+    .btn-primary:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream-dim);
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(237, 224, 200, 0.15);
+      transition: border-color 0.3s, color 0.3s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    /* ── HERO ARCH ── */
+    .hero-arch-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .arch-svg {
+      width: 200px;
+      filter: drop-shadow(0 0 50px rgba(196, 154, 60, 0.1));
+    }
+
+    .arch-inner-content {
       position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      animation: slowSpin 40s linear infinite;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
     }
 
-    /* ── SECTION SHARED ── */
-    section { padding: 6rem 2.5rem; }
+    .arch-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      display: block;
+      line-height: 1.5;
+    }
+
+    .arch-sub {
+      font-size: 0.6rem;
+      color: var(--cream-dim);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 0.4rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 3rem; }
 
     .section-inner {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
     .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--saffron);
+      color: var(--gold);
       margin-bottom: 0.75rem;
+      display: block;
     }
 
     .section-heading {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2rem, 3.5vw, 3rem);
-      color: var(--bark);
-      line-height: 1.2;
-      margin-bottom: 1rem;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
     }
 
     .section-sub {
-      font-size: 1.05rem;
-      color: var(--text-soft);
-      max-width: 540px;
-      line-height: 1.75;
+      font-size: 0.9rem;
+      color: var(--cream-dim);
+      max-width: 500px;
+      line-height: 1.9;
       font-weight: 300;
     }
 
     /* ── HOW IT WORKS ── */
-    #how {
-      background: var(--cream);
-      border-radius: 2rem;
-      margin: 0 1.5rem;
-    }
+    #how { background: var(--surface); }
 
     .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 2.5rem;
-      margin-top: 3.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 4rem;
+      border: 1px solid var(--gold-border);
     }
 
     .step {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--gold-border);
       position: relative;
+      transition: background 0.3s;
+    }
+
+    .step:last-child { border-right: none; }
+    .step:hover { background: var(--gold-glow); }
+
+    .step-arch {
+      width: 36px;
+      height: 48px;
+      margin-bottom: 1.75rem;
     }
 
     .step-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 4rem;
-      font-weight: 700;
-      color: var(--mist);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(196, 154, 60, 0.18);
       line-height: 1;
-      margin-bottom: 0.5rem;
-      user-select: none;
-    }
-
-    .step-icon {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
+      position: absolute;
+      top: 1.75rem;
+      right: 2rem;
     }
 
     .step h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      color: var(--bark);
-      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
     }
 
     .step p {
-      font-size: 0.925rem;
-      color: var(--text-soft);
-      line-height: 1.7;
+      font-size: 0.85rem;
+      color: var(--cream-dim);
+      line-height: 1.85;
+      font-weight: 300;
     }
 
     /* ── SPICES ── */
-    #spices { background: var(--warm-white); }
+    #spices { background: var(--bg-solid); }
 
     .spice-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 1.25rem;
-      margin-top: 3rem;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 1px;
+      margin-top: 3.5rem;
+      background: var(--gold-border);
+      border: 1px solid var(--gold-border);
     }
 
     .spice-card {
-      background: var(--cream);
-      border-radius: 1.25rem;
-      padding: 1.5rem 1.25rem;
+      background: var(--bg-solid);
+      padding: 2rem 1.25rem;
       text-align: center;
-      border: 2px solid transparent;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
     }
 
-    .spice-card:hover {
-      border-color: var(--saffron);
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(232, 160, 32, 0.15);
+    .spice-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
     }
 
-    .spice-card.selected {
-      border-color: var(--amber);
-      background: #FFF3E0;
-    }
+    .spice-card:hover::before,
+    .spice-card.selected::before { transform: scaleX(1); }
 
-    .spice-emoji { font-size: 2.25rem; margin-bottom: 0.6rem; display: block; }
+    .spice-card:hover { background: var(--gold-glow); }
+    .spice-card.selected { background: rgba(196, 154, 60, 0.07); }
+
+    .spice-emoji { font-size: 1.6rem; margin-bottom: 0.75rem; display: block; }
 
     .spice-name {
-      font-weight: 600;
-      font-size: 0.875rem;
-      color: var(--bark);
-      margin-bottom: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
     }
 
     .spice-note {
-      font-size: 0.75rem;
-      color: var(--text-soft);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--cream-dim);
     }
 
-    .blend-preview {
-      margin-top: 2.5rem;
-      padding: 1.75rem;
-      background: var(--bark);
-      border-radius: 1.25rem;
-      color: var(--cream);
+    .blend-bar {
+      margin-top: 1px;
+      padding: 1.75rem 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-top: 2px solid rgba(196, 154, 60, 0.35);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    .blend-preview p { font-size: 0.95rem; opacity: 0.8; }
-    .blend-preview strong { font-size: 1.1rem; display: block; margin-bottom: 0.25rem; }
-
-    .blend-selected {
-      font-size: 1.5rem;
-      letter-spacing: 0.1em;
+    .blend-bar-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+      display: block;
     }
 
-    /* ── BRAND VALUES ── */
-    #values {
-      background: var(--cardamom);
+    .blend-bar-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
       color: var(--cream);
-      border-radius: 2rem;
-      margin: 0 1.5rem;
+      font-style: italic;
     }
 
-    #values .section-heading { color: var(--cream); }
-    #values .section-sub { color: rgba(251,245,236,0.7); }
+    .blend-bar-emojis { font-size: 1.4rem; letter-spacing: 0.12em; }
+
+    /* ── VALUES ── */
+    #values { background: var(--surface); }
 
     .values-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2rem;
-      margin-top: 3.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 4rem;
+      background: var(--gold-border);
+      border: 1px solid var(--gold-border);
     }
 
     .value-card {
-      padding: 2rem;
-      background: rgba(255,255,255,0.06);
-      border-radius: 1.25rem;
-      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--surface);
+      padding: 3rem 2.5rem;
+      transition: background 0.3s;
     }
 
-    .value-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .value-card:hover { background: var(--surface-2); }
+
+    .value-icon {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
 
     .value-card h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      color: var(--saffron);
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
     }
 
-    .value-card p { font-size: 0.9rem; line-height: 1.7; opacity: 0.75; }
+    .value-card p {
+      font-size: 0.85rem;
+      color: var(--cream-dim);
+      line-height: 1.9;
+      font-weight: 300;
+    }
 
     /* ── FRANCHISE / WAITLIST ── */
-    #franchise { text-align: center; }
+    #franchise {
+      background: var(--bg-solid);
+      text-align: center;
+    }
 
-    .franchise-wrap {
-      max-width: 640px;
+    .franchise-inner {
+      max-width: 560px;
       margin: 0 auto;
     }
 
+    .franchise-inner .section-sub { margin: 0 auto; }
+
     .waitlist-form {
       display: flex;
-      gap: 0.75rem;
-      margin-top: 2rem;
-      flex-wrap: wrap;
-      justify-content: center;
+      margin-top: 2.5rem;
+      border: 1px solid var(--gold-border);
     }
 
     .waitlist-form input {
       flex: 1;
-      min-width: 240px;
-      padding: 0.9rem 1.25rem;
-      border: 2px solid var(--mist);
-      border-radius: 100px;
-      font-size: 0.95rem;
+      padding: 1rem 1.5rem;
+      background: var(--surface);
+      border: none;
+      font-size: 0.875rem;
       font-family: 'Inter', sans-serif;
-      background: var(--warm-white);
-      color: var(--text);
+      color: var(--cream);
       outline: none;
-      transition: border-color 0.2s;
+      letter-spacing: 0.03em;
     }
 
-    .waitlist-form input:focus { border-color: var(--saffron); }
+    .waitlist-form input::placeholder { color: var(--cream-dim); }
 
     .waitlist-form button {
-      padding: 0.9rem 2rem;
-      background: var(--amber);
-      color: #fff;
+      padding: 1rem 1.75rem;
+      background: var(--gold);
+      color: var(--bg-solid);
       border: none;
-      border-radius: 100px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 500;
       font-family: 'Inter', sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.3s;
+      white-space: nowrap;
     }
 
-    .waitlist-form button:hover { background: var(--bark); }
-
-    .franchise-badges {
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
-      margin-top: 3rem;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .badge-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.25rem;
-      font-weight: 700;
-      color: var(--amber);
-    }
-
-    .badge-label {
-      font-size: 0.8rem;
-      color: var(--text-soft);
-      text-align: center;
-      max-width: 100px;
-    }
+    .waitlist-form button:hover { background: var(--gold-bright); }
 
     .success-msg {
       display: none;
-      margin-top: 1rem;
-      color: var(--cardamom);
-      font-weight: 500;
-      font-size: 0.95rem;
+      margin-top: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold);
     }
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--bark);
-      color: rgba(251,245,236,0.6);
+    .franchise-stats {
+      display: flex;
+      margin-top: 5rem;
+      border: 1px solid var(--gold-border);
+    }
+
+    .stat {
+      flex: 1;
+      padding: 2.5rem 1.5rem;
+      border-right: 1px solid var(--gold-border);
       text-align: center;
-      padding: 2.5rem;
-      font-size: 0.85rem;
     }
 
-    footer strong {
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
       font-family: 'Playfair Display', serif;
-      color: var(--cream);
-      font-size: 1.2rem;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--gold);
       display: block;
       margin-bottom: 0.5rem;
     }
 
-    footer a { color: var(--saffron); text-decoration: none; }
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--cream-dim);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--gold-border);
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--cream-dim);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    footer p {
+      font-size: 0.72rem;
+      color: rgba(237, 224, 200, 0.25);
+      letter-spacing: 0.08em;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { color: var(--gold-bright); }
 
     /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .spice-grid { grid-template-columns: repeat(4, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step:nth-child(2) { border-right: none; }
+      .step:nth-child(1),
+      .step:nth-child(2) { border-bottom: 1px solid var(--gold-border); }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .value-card:nth-child(2) { border-right: none; }
+    }
+
     @media (max-width: 768px) {
-      nav { padding: 1rem 1.25rem; }
+      nav { padding: 1.25rem 1.5rem; }
       .nav-links { display: none; }
-      .hero {
+
+      .hero { padding: 7rem 1.5rem 5rem; }
+      .hero-inner {
         grid-template-columns: 1fr;
-        padding: 6rem 1.25rem 3rem;
-        gap: 3rem;
         text-align: center;
+        gap: 3rem;
       }
-      .hero-text p { margin-left: auto; margin-right: auto; }
+      .hero-text { text-align: center; }
+      .hero-text-right { display: none; }
       .hero-buttons { justify-content: center; }
-      .hero-visual { order: -1; }
-      .spice-wheel { width: min(280px, 85vw); }
-      section { padding: 4rem 1.25rem; }
-      #how, #values { margin: 0 0.75rem; }
+      .hero-arch-wrap { order: -1; }
+
+      section { padding: 5rem 1.5rem; }
+
+      .steps { grid-template-columns: 1fr; }
+      .step { border-right: none; border-bottom: 1px solid var(--gold-border); }
+      .step:last-child { border-bottom: none; }
+
+      .spice-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .values-grid { grid-template-columns: 1fr; }
+
+      .waitlist-form { flex-direction: column; }
+
+      .franchise-stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--gold-border); }
+      .stat:last-child { border-bottom: none; }
     }
   </style>
 </head>
@@ -522,77 +702,116 @@
 <nav>
   <a class="nav-logo" href="#">Chai<span>mistry</span></a>
   <ul class="nav-links">
-    <li><a href="#how">How It Works</a></li>
-    <li><a href="#spices">Build a Blend</a></li>
-    <li><a href="#values">Our Story</a></li>
-    <li><a href="#franchise" class="nav-cta">Get Early Access</a></li>
+    <li><a href="#how">Method</a></li>
+    <li><a href="#spices">Blend</a></li>
+    <li><a href="#values">Ethos</a></li>
+    <li><a href="#franchise" class="nav-cta">Early Access</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
-<section>
-  <div class="hero">
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+
     <div class="hero-text">
-      <p class="section-label">Crafted for the curious</p>
+      <span class="eyebrow">Est. 2026 &nbsp;·&nbsp; Artisan Chai</span>
       <h1>Your chai.<br /><em>Your chemistry.</em></h1>
-      <p>Walk in, pick your spices, and build the perfect blend — no two cups alike. Chaimistry brings artisan tea craft to the high street, one personalised pour at a time.</p>
+      <p>Walk in. Choose your spices.<br />Own your blend.</p>
       <div class="hero-buttons">
         <a href="#spices" class="btn-primary">Build Your Blend</a>
-        <a href="#franchise" class="btn-secondary">Franchise Enquiry</a>
+        <a href="#franchise" class="btn-outline">Franchise Enquiry</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="spice-wheel">
-        <div class="spice-wheel-inner">
-          <div class="tagline">Six spices.<br />Infinite blends.</div>
-          <div class="sub">Your signature chai</div>
-        </div>
+
+    <div class="hero-arch-wrap">
+      <svg class="arch-svg" viewBox="0 0 220 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 10,340 L 10,180 C 10,180 10,140 30,110 C 50,78 75,50 110,18 C 145,50 170,78 190,110 C 210,140 210,180 210,180 L 210,340"
+              stroke="rgba(196,154,60,0.5)" stroke-width="1" fill="rgba(196,154,60,0.03)"/>
+        <path d="M 38,340 L 38,198 C 38,198 38,162 56,134 C 72,110 90,86 110,65 C 130,86 148,110 164,134 C 182,162 182,198 182,198 L 182,340"
+              stroke="rgba(196,154,60,0.2)" stroke-width="0.6" fill="none"/>
+        <circle cx="110" cy="40" r="13" stroke="rgba(196,154,60,0.45)" stroke-width="0.8" fill="rgba(196,154,60,0.06)"/>
+        <circle cx="110" cy="40" r="5" fill="rgba(196,154,60,0.35)"/>
+        <line x1="10" y1="295" x2="10" y2="340" stroke="rgba(196,154,60,0.6)" stroke-width="2"/>
+        <line x1="210" y1="295" x2="210" y2="340" stroke="rgba(196,154,60,0.6)" stroke-width="2"/>
+        <line x1="0" y1="340" x2="220" y2="340" stroke="rgba(196,154,60,0.35)" stroke-width="0.8"/>
+        <rect x="0" y="335" width="18" height="5" fill="rgba(196,154,60,0.18)"/>
+        <rect x="202" y="335" width="18" height="5" fill="rgba(196,154,60,0.18)"/>
+        <path d="M 38,202 Q 110,178 182,202" stroke="rgba(196,154,60,0.2)" stroke-width="0.6" fill="none"/>
+        <line x1="78" y1="340" x2="78" y2="275" stroke="rgba(196,154,60,0.1)" stroke-width="0.5"/>
+        <line x1="142" y1="340" x2="142" y2="275" stroke="rgba(196,154,60,0.1)" stroke-width="0.5"/>
+      </svg>
+      <div class="arch-inner-content">
+        <span class="arch-label">Six spices.<br/>Infinite blends.</span>
+        <span class="arch-sub">Your signature chai</span>
       </div>
     </div>
+
+    <div class="hero-text-right">
+      <p>"Where the warmth of Indian spice meets the ritual of the everyday cup — crafted precisely for you."</p>
+    </div>
+
   </div>
 </section>
+
+<div class="section-divider"><div class="section-divider-icon"><span></span><span></span><span></span></div></div>
 
 <!-- HOW IT WORKS -->
 <section id="how">
   <div class="section-inner">
-    <p class="section-label">The Chaimistry Method</p>
+    <span class="section-label">The Chaimistry Method</span>
     <h2 class="section-heading">Four steps to your perfect cup</h2>
-    <p class="section-sub">No two customers leave with the same cup. That's the point.</p>
+    <p class="section-sub">No two customers leave with the same cup. That is the point.</p>
     <div class="steps">
       <div class="step">
-        <div class="step-number">01</div>
-        <div class="step-icon">🫖</div>
+        <span class="step-number">I</span>
+        <svg class="step-arch" viewBox="0 0 36 48" fill="none">
+          <path d="M 3,48 L 3,24 C 3,24 3,12 18,4 C 33,12 33,24 33,24 L 33,48" stroke="rgba(196,154,60,0.4)" stroke-width="0.8" fill="rgba(196,154,60,0.04)"/>
+          <circle cx="18" cy="6" r="3" fill="rgba(196,154,60,0.35)"/>
+        </svg>
         <h3>Choose Your Base</h3>
-        <p>Start with our house-brewed Assam, a delicate Darjeeling, or a caffeine-free rooibos. Your foundation, your call.</p>
+        <p>House-brewed Assam, a delicate Darjeeling, or caffeine-free rooibos. Your foundation, your call.</p>
       </div>
       <div class="step">
-        <div class="step-number">02</div>
-        <div class="step-icon">🌿</div>
+        <span class="step-number">II</span>
+        <svg class="step-arch" viewBox="0 0 36 48" fill="none">
+          <path d="M 3,48 L 3,24 C 3,24 3,12 18,4 C 33,12 33,24 33,24 L 33,48" stroke="rgba(196,154,60,0.4)" stroke-width="0.8" fill="rgba(196,154,60,0.04)"/>
+          <circle cx="18" cy="6" r="3" fill="rgba(196,154,60,0.35)"/>
+        </svg>
         <h3>Pick Your Spices</h3>
-        <p>Mix from our curated wheel of cardamom, cinnamon, ginger, star anise, clove, and black pepper. One, three, or all six.</p>
+        <p>Cardamom, cinnamon, ginger, star anise, clove, black pepper. One, three, or all six — your composition.</p>
       </div>
       <div class="step">
-        <div class="step-number">03</div>
-        <div class="step-icon">🥛</div>
-        <h3>Dial the Milk & Sweetness</h3>
-        <p>Whole, oat, almond, or coconut. Honey, jaggery, or none. Fine-tune to exactly how you like it.</p>
+        <span class="step-number">III</span>
+        <svg class="step-arch" viewBox="0 0 36 48" fill="none">
+          <path d="M 3,48 L 3,24 C 3,24 3,12 18,4 C 33,12 33,24 33,24 L 33,48" stroke="rgba(196,154,60,0.4)" stroke-width="0.8" fill="rgba(196,154,60,0.04)"/>
+          <circle cx="18" cy="6" r="3" fill="rgba(196,154,60,0.35)"/>
+        </svg>
+        <h3>Dial Milk &amp; Sweetness</h3>
+        <p>Whole, oat, almond, or coconut. Honey, jaggery, or none. Fine-tuned to exactly how you like it.</p>
       </div>
       <div class="step">
-        <div class="step-number">04</div>
-        <div class="step-icon">✨</div>
+        <span class="step-number">IV</span>
+        <svg class="step-arch" viewBox="0 0 36 48" fill="none">
+          <path d="M 3,48 L 3,24 C 3,24 3,12 18,4 C 33,12 33,24 33,24 L 33,48" stroke="rgba(196,154,60,0.4)" stroke-width="0.8" fill="rgba(196,154,60,0.04)"/>
+          <circle cx="18" cy="6" r="3" fill="rgba(196,154,60,0.35)"/>
+        </svg>
         <h3>Save Your Formula</h3>
-        <p>Name your blend and save it to your Chaimistry profile. Order the same cup every time, or evolve it as your taste does.</p>
+        <p>Name your blend, save it to your profile. Order it every time, or let your taste evolve.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BUILD A BLEND (interactive) -->
+<div class="section-divider"><div class="section-divider-icon"><span></span><span></span><span></span></div></div>
+
+<!-- BUILD A BLEND -->
 <section id="spices">
   <div class="section-inner">
-    <p class="section-label">Interactive Blend Builder</p>
+    <span class="section-label">Interactive Blend Builder</span>
     <h2 class="section-heading">What's in your cup?</h2>
-    <p class="section-sub">Tap the spices you'd reach for. No barista training required.</p>
+    <p class="section-sub">Select the spices you'd reach for. No barista training required.</p>
+
     <div class="spice-grid" id="spiceGrid">
       <div class="spice-card" data-spice="Cardamom" data-emoji="🫚">
         <span class="spice-emoji">🫚</span>
@@ -635,73 +854,82 @@
         <div class="spice-note">Rare &amp; luxurious</div>
       </div>
     </div>
-    <div class="blend-preview" id="blendPreview">
+
+    <div class="blend-bar">
       <div>
-        <strong>Your blend so far</strong>
-        <p id="blendCount">Select spices above to start building</p>
+        <span class="blend-bar-label">Your blend</span>
+        <span class="blend-bar-names" id="blendNames">Select spices above to begin</span>
       </div>
-      <div class="blend-selected" id="blendEmojis">🫖</div>
+      <div class="blend-bar-emojis" id="blendEmojis">🫖</div>
     </div>
   </div>
 </section>
+
+<div class="section-divider"><div class="section-divider-icon"><span></span><span></span><span></span></div></div>
 
 <!-- VALUES -->
 <section id="values">
   <div class="section-inner">
-    <p class="section-label">Why Chaimistry</p>
+    <span class="section-label">Why Chaimistry</span>
     <h2 class="section-heading">Tea, but make it personal</h2>
-    <p class="section-sub">We believe your daily cup should be as unique as you are. No off-the-shelf blends, no compromise.</p>
+    <p class="section-sub">Your daily cup should be as unique as you are. No off-the-shelf blends, no compromise.</p>
     <div class="values-grid">
       <div class="value-card">
-        <div class="value-icon">🌍</div>
+        <span class="value-icon">🌍</span>
         <h3>Ethically Sourced</h3>
-        <p>Every spice is traceable to its farm. We partner directly with growers in India, Sri Lanka, and East Africa — paying fair premiums, always.</p>
+        <p>Every spice traceable to its farm. We partner directly with growers in India, Sri Lanka, and East Africa — paying fair premiums, always.</p>
       </div>
       <div class="value-card">
-        <div class="value-icon">🔬</div>
+        <span class="value-icon">🔬</span>
         <h3>Science Meets Soul</h3>
-        <p>Our flavour chemists and tea sommeliers work together to ensure every combination is delicious, not just possible. Creativity with a safety net.</p>
+        <p>Our flavour chemists and tea sommeliers ensure every combination is delicious, not just possible. Creativity with a safety net.</p>
       </div>
       <div class="value-card">
-        <div class="value-icon">♻️</div>
+        <span class="value-icon">♻️</span>
         <h3>Zero Waste</h3>
-        <p>Compostable cups, used-spice composting, and refillable tins for regulars. Taste good, feel good about it.</p>
+        <p>Compostable cups, spice composting, refillable tins for regulars. Taste good. Feel good about it.</p>
       </div>
       <div class="value-card">
-        <div class="value-icon">📈</div>
+        <span class="value-icon">📈</span>
         <h3>Franchise-Ready</h3>
-        <p>A proven model, a scalable menu, and a brand people will travel for. Join us as a franchisee and bring Chaimistry to your city.</p>
+        <p>A proven model, a scalable menu, and a brand people travel for. Bring Chaimistry to your city.</p>
       </div>
     </div>
   </div>
 </section>
 
+<div class="section-divider"><div class="section-divider-icon"><span></span><span></span><span></span></div></div>
+
 <!-- FRANCHISE / WAITLIST -->
 <section id="franchise">
   <div class="section-inner">
-    <div class="franchise-wrap">
-      <p class="section-label">Coming to a High Street Near You</p>
+    <div class="franchise-inner">
+      <span class="section-label">Coming to a High Street Near You</span>
       <h2 class="section-heading">Be first through the door</h2>
-      <p class="section-sub" style="margin: 0 auto;">Whether you're a tea lover, an investor, or a prospective franchisee — we'd love to hear from you.</p>
+      <p class="section-sub">Whether you're a tea lover, an investor, or a prospective franchisee — we'd love to hear from you.</p>
+
+      <div class="ornament" style="max-width:320px; margin: 2rem auto;">
+        <div class="ornament-diamond"></div>
+      </div>
 
       <form class="waitlist-form" id="waitlistForm" onsubmit="handleSubmit(event)">
         <input type="email" placeholder="Your email address" required aria-label="Email address" />
-        <button type="submit">Join the Waitlist</button>
+        <button type="submit">Join Waitlist</button>
       </form>
-      <p class="success-msg" id="successMsg">🎉 You're on the list! We'll be in touch soon.</p>
+      <p class="success-msg" id="successMsg">You are on the list. We will be in touch.</p>
 
-      <div class="franchise-badges">
-        <div class="badge">
-          <span class="badge-num">12+</span>
-          <span class="badge-label">Spice origins</span>
+      <div class="franchise-stats">
+        <div class="stat">
+          <span class="stat-num">12+</span>
+          <span class="stat-label">Spice origins</span>
         </div>
-        <div class="badge">
-          <span class="badge-num">∞</span>
-          <span class="badge-label">Possible blend combinations</span>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Blend combinations</span>
         </div>
-        <div class="badge">
-          <span class="badge-num">1</span>
-          <span class="badge-label">Cup that's truly yours</span>
+        <div class="stat">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Cup truly yours</span>
         </div>
       </div>
     </div>
@@ -710,19 +938,18 @@
 
 <!-- FOOTER -->
 <footer>
-  <strong>Chaimistry</strong>
-  <p>Crafting your signature chai, one spice at a time.</p>
-  <p style="margin-top: 0.75rem;">
+  <span class="footer-logo">Chai<span>mistry</span></span>
+  <span class="footer-tagline">Crafting your signature chai, one spice at a time.</span>
+  <p>
     <a href="mailto:hello@chaimistry.co">hello@chaimistry.co</a>
-    &nbsp;·&nbsp;
+    &nbsp;&nbsp;·&nbsp;&nbsp;
     © 2026 Chaimistry Ltd. All rights reserved.
   </p>
 </footer>
 
 <script>
-  // Spice blend selector
   const cards = document.querySelectorAll('.spice-card');
-  const blendCount = document.getElementById('blendCount');
+  const blendNames = document.getElementById('blendNames');
   const blendEmojis = document.getElementById('blendEmojis');
   const selected = new Map();
 
@@ -737,22 +964,16 @@
         selected.set(spice, emoji);
         card.classList.add('selected');
       }
-      updatePreview();
+      if (selected.size === 0) {
+        blendNames.textContent = 'Select spices above to begin';
+        blendEmojis.textContent = '🫖';
+      } else {
+        blendNames.textContent = [...selected.keys()].join('  ·  ');
+        blendEmojis.textContent = [...selected.values()].join(' ');
+      }
     });
   });
 
-  function updatePreview() {
-    if (selected.size === 0) {
-      blendCount.textContent = 'Select spices above to start building';
-      blendEmojis.textContent = '🫖';
-    } else {
-      const names = [...selected.keys()];
-      blendCount.textContent = names.join(' · ');
-      blendEmojis.textContent = [...selected.values()].join(' ');
-    }
-  }
-
-  // Waitlist form
   function handleSubmit(e) {
     e.preventDefault();
     document.getElementById('waitlistForm').style.display = 'none';
